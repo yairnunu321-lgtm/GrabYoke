@@ -1,29 +1,56 @@
-# Yoke Grab
+# GrabYoke
 
-Grab and drag the yoke with your mouse in Microsoft Flight Simulator 2020 / 2024 (PC).
+Grab and drag the yoke with your mouse in Microsoft Flight Simulator 2020 and 2024.
 
-> Early version. Tested under Wine with a fake sim window and a mock SimConnect, not yet verified in the real game.
+> Early version. Not fully verified in the real game yet. If something breaks, [open an issue](https://github.com/yairnunu321-lgtm/GrabYoke/issues).
 
-## Controls
+## Features
 
-| Action | Result |
+- Grab the yoke and drag it for pitch and roll
+- Rudder and throttle on the mouse
+- Menu on the `[` key to turn features on and off
+- Auto-center, axis inversion, adjustable sensitivity and grab area
+- Remembers your settings
+
+## Requirements
+
+- Windows 10 or 11 (64-bit)
+- MSFS 2020 or 2024 on PC (not Xbox)
+- [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe)
+
+## Install
+
+1. Download `YokeGrab.exe` from the [latest release](https://github.com/yairnunu321-lgtm/GrabYoke/releases/latest) and put it in a new folder.
+2. Get `SimConnect.dll` from the official MSFS SDK:
+   - In MSFS, turn on **Developer Mode** and choose **Help > SDK Installer**
+   - Install the SDK and find `SimConnect SDK\lib\SimConnect.dll` inside it
+3. Copy `SimConnect.dll` into the same folder as `YokeGrab.exe`.
+4. Start MSFS, then double click `YokeGrab.exe`. If Windows warns you, click **More info > Run anyway**.
+
+You don't need to put anything in the Community folder.
+
+## How to use
+
+1. Sit in the cockpit and press `[`
+2. Click **Set yoke position**, then click the middle of the yoke
+3. Fly:
+
+| You do | It does |
 |---|---|
-| Hold left click in the grab circle and drag | Pitch and roll |
+| Hold left click in the circle and drag | Move the yoke |
 | Also hold right click and drag sideways | Rudder |
-| Scroll while grabbing | Throttle |
-| `[` (in MSFS) | Open or close the menu |
+| Scroll while holding the yoke | Throttle |
+| Press `[` | Open or close the menu |
 
-The menu has toggles for each feature, axis inversion, sensitivity, circle size and setting the yoke position.
+## Troubleshooting
 
-## Usage
+- **"SimConnect.dll is missing"**: check that the DLL is next to the exe and that Visual C++ (above) is installed.
+- **"Waiting for MSFS..."**: make sure the sim is running and loaded.
+- **Controls go the wrong way**: turn on the matching Invert option in the menu.
+- **Menu doesn't show over the game**: switch MSFS to windowed mode.
+- **Circle isn't on the yoke**: it stays fixed on screen, so click **Set yoke position** again after moving the camera.
 
-1. Put `YokeGrab.exe` and `SimConnect.dll` (64-bit) in the same folder. `SimConnect.dll` is Microsoft's and is included in the MSFS SDK.
-2. Start MSFS, then run `YokeGrab.exe`.
-3. Press `[` in MSFS, click **Set yoke position**, then click the middle of the yoke.
-
-Requires the Microsoft Visual C++ Redistributable (x64) for `SimConnect.dll`.
-
-## Building
+## Build from source
 
 With mingw-w64:
 
@@ -31,7 +58,6 @@ With mingw-w64:
 x86_64-w64-mingw32-gcc -O2 -municode -mwindows -static -o YokeGrab.exe YokeGrab.c -lgdi32 -luser32
 ```
 
-## Known limitations
+## License
 
-- The grab circle is fixed on screen. Set the position again after moving the camera.
-- The menu may not show over exclusive fullscreen. Use windowed mode.
+[MIT](LICENSE)
