@@ -51,7 +51,7 @@ You don't need to put anything in the Community folder.
 - **Circle isn't on the yoke**: it stays fixed on screen, so click **Set yoke position** again after moving the camera.
 
 ## Build from source
-
+made with Claude 
 With mingw-w64:
 
 ```sh
