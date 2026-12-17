@@ -18,6 +18,7 @@ Grab and drag the yoke with your mouse in Microsoft Flight Simulator 2020 and 20
 - MSFS 2020 or 2024 on PC (not Xbox)
 - [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe)
 
+I 
 ## Install
 
 1. Download `YokeGrab.exe` from the [latest release](https://github.com/yairnunu321-lgtm/GrabYoke/releases/latest) and put it in a new folder.
